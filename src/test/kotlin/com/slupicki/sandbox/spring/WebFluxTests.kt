@@ -240,9 +240,9 @@ class WebFluxTests {
             //.bufferTimeout(10, Duration.ofSeconds(2))
             .bufferTimeout(10, Duration.ofSeconds(2), virtualThreadScheduler)
             .subscribe { batch ->
-                log.info {
-                    "Processing batch of size ${batch.size}: $batch"
-                }
+                log.info { "Processing batch of size ${batch.size}: $batch" }
+                Thread.sleep(Random.nextLong(100, 500))
+                log.info { "Processed batch of size ${batch.size}: $batch" }
             }
 
         (1..35).forEach {
